@@ -13,11 +13,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Create dummy file
+        run: |
+          mkdir -p cache-dir
+          echo "cached data" > cache-dir/data.txt
+
       - name: Cache dependencies
         id: cache
         uses: actions/cache@v4
         with:
-          path: ~/.npm
+          path: cache-dir
           key: cache-b7cc38a
 
       - name: prime-cache-b7cc38a
